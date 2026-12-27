@@ -1,0 +1,8 @@
+services:
+  pipeline:
+    build: .
+    environment:
+      CLINDATA_KEY: ${CLINDATA_KEY:?set CLINDATA_KEY in your shell or .env}
+    volumes:
+      - ./data/input:/data:ro
+      - ./outputs:/outputs

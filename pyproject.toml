@@ -1,0 +1,10 @@
+[project]
+name = "clindata-nexus"
+version = "1.0.0"
+description = "Privacy-preserving clinical data integration and research platform"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+dashboard = ["streamlit>=1.30", "plotly>=5.20"]

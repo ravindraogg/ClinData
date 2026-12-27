@@ -1,0 +1,6 @@
+data-download/
+outputs/
+outputs-noshift/
+__pycache__/
+*.db
+.env

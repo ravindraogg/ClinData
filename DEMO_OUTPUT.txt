@@ -1,0 +1,47 @@
+== 1. Run the pipeline on the provided folder ==
+# ClinData Nexus quality report
+
+Research answer: **66 patients**
+
+## Cohort funnel
+
+- patients_in_store: 3539
+- with_diabetes_snomed_44054006: 382
+- with_metformin: 215
+- diabetes_and_adult_at_first_metformin: 215
+- answer_hba1c_above_5.7_after_first_metformin: 66
+
+## Files
+
+- patients.csv: read 3539, kept 3539
+- conditions.csv: read 35874, kept 35874
+- medications.csv: read 371210, kept 371210
+- observations.csv: read 1480409, kept 1479160
+
+## Rule impact (every removed/rejected/repaired row)
+
+- medications.csv · stop_before_start · repaired_null: 70 rows
+- observations.csv · exact_duplicate · removed: 1249 rows
+- observations.csv · unit_converted · repaired: 14680 rows
+
+Date shifting: on · runtime 48.1s · 164 drug descriptions -> 141 generic names
+
+== 2. Research question ==
+Patients aged 18+ at first metformin start, with type 2 diabetes (SNOMED 44054006, any date), with at least one HbA1c > 5.7% on a later day than their first metformin date
+ANSWER: 66 patients
+
+== 3. Query API: aggregate counts, small cells refused ==
+  diabetes patients: 382
+  metformin + HbA1c > 5.7 (any time): 70
+  diabetes + female + HbA1c > 9.0 (singling-out attempt): REFUSED (count suppressed: results below 10 patients, or whose complement is below 10, are never returned)
+
+== 4. Bad inputs ==
+PASS  wrong unit (HbA1c 42 mmol/mol): converted to ~6.0% and counted; answer 13 (expected 13), not read as 42%
+PASS  impossible date (2024-02-30): observation and condition rows quarantined with reason logged
+PASS  unknown patient (patient-999): both rows rejected, referential integrity enforced
+PASS  implausible value + blank value + duplicate: 42% HbA1c rejected, blank rejected, duplicate removed, all logged
+PASS  singling-out query: diabetes + female subgroup is under 10, count refused
+PASS  differencing via complement: count whose complement is under 10 also refused
+PASS  legitimate aggregate query: diabetes count returned: 16 (15 adults + 1 child)
+
+7/7 bad-input cases handled safely

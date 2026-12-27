@@ -1,0 +1,14 @@
+{
+  "ingestion_success_rate": 0.99934,
+  "rejection_rate": 0.00066,
+  "rows_read": 1891032,
+  "rows_kept": 1889783,
+  "rows_rejected_or_removed": 1249,
+  "referential_integrity": "unknown-patient rows rejected; 0 in provided data",
+  "duplicate_detection_fixture": "5/5 planted issue types detected",
+  "privacy_leakage_identifiers_in_outputs": 0,
+  "pseudonym_stable_across_reruns": true,
+  "query_reproducibility_fixture": true,
+  "date_shift_invariance_answer_difference": 0,
+  "research_answer": 66
+}

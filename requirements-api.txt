@@ -1,0 +1,5 @@
+# Optional adapters only. Core pipeline needs no installs.
+fastapi>=0.110
+uvicorn>=0.29
+streamlit>=1.30
+plotly>=5.20
